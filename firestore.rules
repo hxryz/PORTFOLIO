@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net default catch-all denial
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for validating portfolio message integrity
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$'); 
+    }
+    
+    function isValidMessage(msg) {
+      return msg.name is string 
+          && msg.name.size() > 0 
+          && msg.name.size() <= 100
+          && msg.email is string 
+          && msg.email.size() > 0 
+          && msg.email.size() <= 200
+          && msg.message is string 
+          && msg.message.size() > 0 
+          && msg.message.size() <= 5000
+          && msg.createdAt == request.time;
+    }
+
+    // Secure Messages collection
+    match /messages/{messageId} {
+      // Allows anyone to submit / register a contact inquiry with alphanumeric ID verification
+      allow create: if isValidId(messageId) && isValidMessage(request.resource.data);
+      
+      // Prevent public reads, updates, and deletions to isolate PII
+      allow read, update, delete: if false;
+    }
+  }
+}

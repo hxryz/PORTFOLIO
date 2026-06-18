@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Hari -- 3D Creator",
+  "description": "A high-fidelity 3D Creator Portfolio landing page for Hari featuring creative parallax scrolling, interactive magnetic portraits, and card-stacking sticky sections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

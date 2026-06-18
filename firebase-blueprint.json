@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Message",
+      "description": "Portfolio contact inquiry details",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender name"
+        },
+        "email": {
+          "type": "string",
+          "description": "Sender email address"
+        },
+        "message": {
+          "type": "string",
+          "description": "Project brief or inquiry details"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Submission/dispatch timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "message",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "messages/{messageId}": {
+      "schema": "Message",
+      "description": "Inquiries received via the portfolio contact form"
+    }
+  }
+}
